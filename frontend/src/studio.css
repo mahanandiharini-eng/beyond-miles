@@ -1,0 +1,236 @@
+.connect {
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 12px 18px;
+  margin: 12px 0;
+  font-size: 14px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.connect summary,
+.studioBar,
+.specialists button,
+.focusHeader,
+.resultLabel,
+.idea,
+.focusPrompt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.connect summary {
+  font-weight: 650;
+  cursor: pointer;
+  color: var(--teal);
+}
+.connect summary:after {
+  content: "+";
+  margin-left: auto;
+  font-size: 19px;
+}
+.connect[open] summary:after {
+  content: "−";
+}
+.connect ol {
+  list-style: decimal;
+  padding-left: 20px;
+  line-height: 1.8;
+}
+.connect a {
+  display: inline !important;
+  text-decoration: underline !important;
+  color: var(--teal);
+}
+.studioBar {
+  margin: 20px 0;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.studioBar h3 {
+  margin: 6px 0;
+  font-size: 32px;
+}
+.studioLayout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.specialists {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 10px;
+  background: var(--paper);
+  border-radius: 22px;
+  border: 1px solid var(--edge);
+}
+.specialists button {
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  padding: 13px;
+  border-radius: 15px;
+  flex-wrap: nowrap;
+}
+.specialists button:hover {
+  background: var(--bg);
+}
+.specialists button[aria-pressed="true"] {
+  background: #075b60;
+  color: #fff;
+  box-shadow: 0 7px 16px #003a4d14;
+}
+.specialists small,
+.focusPrompt small {
+  display: block;
+  text-transform: none;
+  color: inherit;
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.86;
+}
+.canvasAI {
+  min-width: 0;
+}
+.focusHeader {
+  position: relative;
+  justify-content: space-between;
+  padding: 26px 30px;
+  color: white;
+  background:
+    radial-gradient(circle at 70% 120%, #038386, transparent 50%), #092e48;
+  border-radius: 23px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.focusHeader:after {
+  content: "";
+  width: 290px;
+  height: 290px;
+  border: 1px dashed #fff6;
+  border-radius: 50%;
+  position: absolute;
+  top: -125px;
+  right: 8%;
+  box-shadow:
+    0 0 0 30px #fff1,
+    0 0 0 60px #fff1;
+  z-index: -1;
+}
+.focusHeader svg {
+  color: #ffb77c;
+}
+.focusHeader h3 {
+  margin: 9px 0 6px;
+  font-size: 32px;
+}
+.focusHeader p {
+  margin: 0;
+  color: #cceceb;
+}
+.focusHeader select {
+  color: var(--ink);
+  min-width: 103px;
+}
+.focusPrompt {
+  flex-wrap: wrap;
+  background: var(--paper);
+  margin: 14px 0;
+  border-radius: 18px;
+  padding: 12px 18px;
+  border: 1px solid var(--edge);
+}
+.focusPrompt label {
+  flex: 1;
+  min-width: 185px;
+  margin: 0;
+}
+.focusPrompt small {
+  width: 100%;
+}
+.resultLabel {
+  margin: 16px 0;
+  justify-content: space-between;
+}
+.idea {
+  align-items: start;
+  margin-bottom: 12px;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  padding: 18px 23px;
+  overflow-wrap: anywhere;
+}
+.idea h4 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.idea p {
+  margin: 4px 0 8px;
+  line-height: 1.55;
+}
+.idea button {
+  padding: 5px 0;
+  font-size: 13px;
+}
+.ordinal {
+  flex-shrink: 0;
+  font: italic 25px Georgia;
+  color: var(--teal);
+  background: var(--bg);
+  padding: 10px;
+  border-radius: 14px;
+}
+.studioError {
+  border-left: 4px solid #ef875b;
+  padding: 12px;
+}
+@media (max-width: 780px) {
+  .studioBar {
+    gap: 0;
+    margin: 16px 0 6px;
+  }
+  .studioLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .specialists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  .specialists small {
+    display: none;
+  }
+  .specialists button {
+    font-size: 13px;
+    gap: 7px;
+    padding: 10px 7px;
+  }
+  .focusHeader,
+  .idea {
+    padding: 16px;
+  }
+  .focusHeader h3 {
+    font-size: 23px;
+  }
+  .focusHeader p {
+    font-size: 13px;
+  }
+  .ordinal {
+    font-size: 18px;
+  }
+  .idea h4 {
+    font-size: 17px;
+  }
+  .studioBar .connect {
+    width: 100%;
+  }
+  .studioBar h3 {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,806 @@
+.shell {
+  --bg: #f3f7f8;
+  --ink: #0a2d42;
+  --teal: #006d6b;
+  --edge: #dce6e8;
+}
+.shell.dark {
+  --bg: #071c29;
+  --ink: #eefafa;
+  --edge: #254452;
+  --teal: #82ebd7;
+}
+header {
+  padding: 21px 0 25px;
+}
+header .button,
+button,
+.button {
+  border-radius: 24px;
+}
+.dash a,
+.tools a,
+.sectionHead h2,
+.vistaContent p,
+.vistaContent small,
+.slide,
+.ticket small,
+.filters,
+.filters label,
+.sectionHead,
+.pills,
+.vibes {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.dash a {
+  width: fit-content;
+  text-decoration: none;
+}
+.vista {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #052b40;
+  color: white;
+  box-shadow: 0 14px 36px #073e541a;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.vistaContent {
+  padding: clamp(36px, 4vw, 64px);
+  min-height: 335px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 68%;
+}
+.vistaContent h1 {
+  font-size: clamp(45px, 5.6vw, 78px);
+  margin: 20px 0 0;
+  text-wrap: balance;
+  max-width: 100%;
+}
+.vistaContent i {
+  color: #ffbd88;
+}
+.vistaContent small {
+  color: #a2f6ea;
+  overflow-wrap: anywhere;
+}
+.vistaContent p {
+  margin: 16px 0 28px;
+  font-size: 17px;
+}
+.vista .button,
+.hero .button {
+  background: #ffab71;
+  color: #112d3c;
+}
+.glass,
+.slide button {
+  background: #10384f80;
+  border: 1px solid #ffffff61;
+  color: white;
+  backdrop-filter: blur(10px);
+}
+.slide {
+  position: absolute;
+  bottom: 20px;
+  right: 25px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.slide button {
+  padding: 6px;
+}
+.dock,
+.vibes {
+  margin: 18px 0 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dock a,
+.vibes a {
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  border-radius: 18px;
+  flex: 1;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 14px 13px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.vibes a {
+  border-radius: 24px;
+  padding: 10px 14px;
+}
+.dock a:hover,
+.vibes a:hover,
+.tools a:hover,
+.tools button:hover,
+.ticket:hover {
+  border-color: var(--teal);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px #003c5510;
+}
+.dock svg,
+.ticket svg,
+.sectionHead a,
+.sectionHead svg,
+.ticket small,
+.ticket .row a {
+  color: var(--teal);
+}
+.sectionHead {
+  justify-content: space-between;
+  margin: 34px 0 18px;
+  font-size: 14px;
+}
+.sectionHead h2 {
+  margin: 0;
+  font-size: 28px;
+}
+.sectionHead sup {
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--teal);
+  top: 0;
+}
+.sectionHead a {
+  font-weight: 700;
+}
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.tools button,
+.tools a,
+.ticket {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  text-align: left;
+  padding: 20px;
+  border-radius: 20px;
+  width: 100%;
+  height: 100%;
+  flex-wrap: nowrap;
+  font-weight: 700;
+  gap: 13px;
+  font-size: 16px;
+}
+.tools button[aria-pressed="true"] {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+  background: color-mix(in srgb, var(--teal) 7%, var(--paper));
+}
+.tools small {
+  display: block;
+  text-transform: none;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--ink);
+  opacity: 0.75;
+  margin-top: 3px;
+}
+.tools svg:first-child {
+  padding: 11px;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: #d8f6ed;
+  color: #056d62;
+  flex-shrink: 0;
+}
+.tools :nth-child(4n + 2) > a svg:first-child,
+.tools button:nth-child(4n + 2) svg {
+  background: #ffead9;
+  color: #b14913;
+}
+.tools :nth-child(4n + 3) > a svg:first-child,
+.tools button:nth-child(4n + 3) svg {
+  background: #ebe7ff;
+  color: #5c47aa;
+}
+.tools :nth-child(4n) > a svg:first-child,
+.tools button:nth-child(4n) svg {
+  background: #ddedff;
+  color: #285da0;
+}
+.tools a svg:last-child {
+  margin-left: auto;
+  align-self: flex-start;
+  opacity: 0.6;
+}
+.filters {
+  flex-wrap: wrap;
+}
+.filters label,
+.filters select,
+.pills {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 30px;
+  width: auto;
+  margin: 0;
+  padding: 0 15px;
+  height: 44px;
+  font-size: 14px;
+}
+.filters input {
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  width: 145px;
+}
+.pills {
+  padding: 4px;
+  gap: 1px;
+  margin-right: auto;
+}
+.pills button {
+  padding: 7px 16px;
+  font-size: 14px;
+  background: transparent;
+  color: var(--ink);
+}
+.pills button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.ticket {
+  padding: 25px;
+  font-weight: 400;
+}
+.ticket .row {
+  justify-content: space-between;
+  border-top: 1px dashed var(--edge);
+  padding-top: 12px;
+  font-size: 14px;
+}
+.dash > .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0;
+}
+.tabs {
+  position: relative;
+  background: var(--paper);
+  padding: 7px;
+  border-radius: 20px;
+  gap: 3px;
+}
+.tabs button {
+  font-size: 14px;
+  padding: 10px 13px;
+}
+.studio fieldset {
+  min-width: 0;
+}
+.studio .row {
+  margin: 16px 0;
+}
+.shimmer {
+  padding: 36px;
+  border-radius: 20px;
+  background: linear-gradient(100deg, var(--edge), var(--paper), var(--edge));
+  background-size: 200%;
+  animation: shine 1.8s infinite;
+}
+.balloon {
+  animation: float 7s ease-in-out infinite alternate;
+}
+.balloon.slow {
+  animation-delay: -4s;
+  animation-duration: 9s;
+}
+.wisps {
+  animation: drift 24s ease-in-out alternate infinite;
+}
+.ripples {
+  animation: drift 6s ease-in-out alternate infinite;
+}
+.dash a,
+.tools button,
+.ticket {
+  transition:
+    transform 0.24s,
+    box-shadow 0.24s,
+    border-color 0.24s;
+}
+@keyframes float {
+  from {
+    transform: translate(-5px, 9px) rotate(-4deg);
+  }
+  to {
+    transform: translate(8px, -17px) rotate(5deg);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(33px);
+  }
+}
+@keyframes shine {
+  to {
+    background-position: 200%;
+  }
+}
+@media (max-width: 1160px) {
+  .tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vistaContent {
+    background: linear-gradient(90deg, #052b40bb, transparent);
+    max-width: 100%;
+  }
+  .vistaContent p {
+    max-width: 60%;
+  }
+  .dash > .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .shell {
+    padding: 0 4vw;
+  }
+  .dash > .grid {
+    grid-template-columns: 1fr;
+  }
+  .vistaContent {
+    padding: 148px 21px 60px;
+    background: linear-gradient(
+      0deg,
+      #042639 12%,
+      #042639db 44%,
+      transparent 85%
+    );
+  }
+  .sky {
+    height: 75%;
+    width: 200%;
+    left: -86%;
+  }
+  .vistaContent p {
+    max-width: 100%;
+    font-size: 14px;
+    margin: 10px 0 20px;
+  }
+  .vistaContent h1 {
+    margin-top: 10px;
+  }
+  .vista .row {
+    gap: 7px;
+  }
+  .vista .row > * {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .slide {
+    bottom: 12px;
+    right: 15px;
+  }
+  .tools {
+    gap: 9px;
+  }
+  .tools a,
+  .tools button {
+    flex-direction: column;
+    align-items: start;
+    font-size: 15px;
+    padding: 13px;
+    gap: 8px;
+  }
+  .tools a svg:last-child {
+    display: none;
+  }
+  .sectionHead span {
+    max-width: 48%;
+    font-size: 12px;
+  }
+  .sectionHead h2 {
+    font-size: 23px;
+  }
+  .dock a {
+    min-width: 29%;
+    padding: 10px 3px;
+    font-size: 13px;
+  }
+  .vibes a {
+    font-size: 12px;
+  }
+  .pills {
+    width: 100%;
+    justify-content: space-evenly;
+  }
+  .pills button {
+    padding: 7px 6px;
+    font-size: 12px;
+  }
+  .filters label {
+    flex: 1;
+    min-width: 100px;
+  }
+  .filters input {
+    width: 100%;
+  }
+  .filters select {
+    max-width: 125px;
+  }
+  header nav {
+    gap: 10px;
+  }
+  header nav .button {
+    padding: 9px 12px;
+  }
+  .tabs {
+    border-radius: 12px;
+  }
+  .tabs button {
+    flex-shrink: 0;
+  }
+  .tools small {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .balloon,
+  .wisps,
+  .ripples,
+  .shimmer {
+    animation: none;
+  }
+  .dash a:hover,
+  .tools button:hover,
+  .ticket:hover {
+    transform: none;
+  }
+}
+.destination {
+  overflow: hidden;
+}
+.poster {
+  margin: calc(-1 * clamp(18px, 3vw, 32px)) calc(-1 * clamp(18px, 3vw, 32px))
+    22px;
+  background: url(/coast.svg) center 62% / cover;
+  height: 160px;
+  position: relative;
+  transition: background-size 0.5s;
+}
+.poster span {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  color: white;
+  font: 700 19px monospace;
+  letter-spacing: 3px;
+  border: 1px dashed #fff9;
+  padding: 6px 12px;
+  border-radius: 10px;
+  transform: rotate(-6deg);
+}
+.poster-Jaipur,
+.poster-Paris,
+.poster-Kyoto,
+.poster-Manali,
+.poster-Bangkok {
+  background:
+    radial-gradient(circle at 70% 44%, #fff0c3 0 34px, transparent 35px),
+    linear-gradient(#ce6356, #ffba76 72%);
+  overflow: hidden;
+}
+.poster:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #562c41;
+  transition: transform 0.7s;
+  transform-origin: bottom;
+}
+.poster-Jaipur:after {
+  clip-path: polygon(
+    0 70%,
+    15% 70%,
+    15% 57%,
+    19% 47%,
+    23% 57%,
+    23% 67%,
+    35% 67%,
+    35% 43%,
+    41% 43%,
+    41% 32%,
+    45% 32%,
+    50% 14%,
+    55% 32%,
+    59% 32%,
+    59% 43%,
+    65% 43%,
+    65% 67%,
+    77% 67%,
+    77% 57%,
+    81% 47%,
+    85% 57%,
+    85% 70%,
+    100% 70%,
+    100% 100%,
+    0 100%
+  );
+  background:
+    radial-gradient(ellipse 5px 10px at 50% 60%, #ffb96c 80%, transparent 90%)
+      center bottom/23px 30px,
+    #743844;
+}
+.poster-Paris {
+  background:
+    radial-gradient(circle at 44% 64%, #ffdfaf 0 42px, transparent 43px),
+    linear-gradient(#696eab, #ffa2a2);
+}
+.poster-Paris:after {
+  clip-path: polygon(
+    0 76%,
+    10% 73%,
+    25% 80%,
+    41% 70%,
+    44% 86%,
+    55% 86%,
+    61% 66%,
+    60% 62%,
+    62% 61%,
+    64% 39%,
+    65% 8%,
+    66% 39%,
+    68% 61%,
+    70% 62%,
+    69% 66%,
+    75% 86%,
+    84% 71%,
+    100% 75%,
+    100% 100%,
+    0 100%
+  );
+  background: #352d56;
+}
+.poster-Kyoto:after,
+.poster-Bangkok:after {
+  clip-path: polygon(
+    0 85%,
+    33% 64%,
+    47% 83%,
+    47% 73%,
+    40% 70%,
+    49% 60%,
+    49% 55%,
+    43% 54%,
+    51% 43%,
+    51% 38%,
+    46% 37%,
+    56% 24%,
+    57% 4%,
+    58% 24%,
+    68% 37%,
+    63% 38%,
+    63% 43%,
+    71% 54%,
+    65% 55%,
+    65% 60%,
+    74% 70%,
+    67% 73%,
+    67% 83%,
+    92% 60%,
+    100% 74%,
+    100% 100%,
+    0 100%
+  );
+}
+.poster-Bangkok {
+  filter: hue-rotate(282deg);
+}
+.poster-Manali {
+  background: linear-gradient(#3989a1, #ffe1ba);
+}
+.poster-Manali:after {
+  background: linear-gradient(#fff 37%, #6a99a8 38%, #0a394e);
+  clip-path: polygon(
+    0 80%,
+    22% 42%,
+    33% 61%,
+    57% 11%,
+    77% 64%,
+    89% 40%,
+    100% 68%,
+    100% 100%,
+    0 100%
+  );
+}
+.poster-Goa:after,
+.poster-Kochi:after {
+  display: none;
+}
+.destination:hover .poster:after {
+  transform: scale(1.06);
+}
+.destination:hover .poster span {
+  transform: rotate(0);
+}
+.poster span {
+  transition: transform 0.3s;
+}
+.hero {
+  animation: coast 18s ease-in-out alternate infinite;
+}
+@keyframes coast {
+  from {
+    background-position: 50% 45%;
+  }
+  to {
+    background-position: 50% 63%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    animation: none;
+  }
+}
+.quick,
+.pilotGrid > div {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  padding: 20px 25px;
+  border-radius: 22px;
+  margin: 20px 0;
+}
+.quick label,
+.pilot summary,
+.pilotTop,
+.pulse,
+.setting,
+.pilotGrid {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.quick label {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.quick input:not([type="checkbox"]) {
+  flex: 1;
+  min-width: 200px;
+}
+.quick small,
+.setting small {
+  display: block;
+  color: var(--ink);
+  opacity: 0.77;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+}
+.dash .pulse,
+.pulse {
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.55;
+  justify-content: flex-start;
+  background: color-mix(in srgb, var(--teal) 7%, var(--paper));
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  margin: 12px 0;
+  padding: 17px 22px;
+  width: 100%;
+  text-align: left;
+  font-weight: 400;
+  flex-wrap: nowrap;
+}
+.pulse svg,
+.pilot summary svg {
+  color: var(--teal);
+  flex-shrink: 0;
+}
+.pulse span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.pulse b {
+  display: block;
+  font-size: 16px;
+}
+.pulse.warning {
+  border-left: 5px solid #ff9457;
+}
+.pilotTop {
+  flex-wrap: wrap;
+  margin: 18px 0;
+  padding: 28px;
+  background: #082e45;
+  color: #fff;
+  border-radius: 24px;
+}
+.pilotTop h3,
+.pilotGrid h3 {
+  margin: 7px 0;
+}
+.pilotTop small,
+.pilotTop svg {
+  color: #82ecdc;
+}
+.pilotTop button {
+  background: #12655f;
+  color: white;
+}
+.pilot summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.pilotGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.pilotGrid > div {
+  margin: 0;
+}
+.setting {
+  margin: 18px 0;
+}
+.setting input {
+  flex-shrink: 0;
+}
+@media (max-width: 540px) {
+  .quick {
+    padding: 17px;
+  }
+  .quick .row {
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .pilotTop {
+    padding: 20px;
+  }
+  .dash .pulse,
+  .pulse {
+    padding: 14px;
+  }
+}
+.catalogPhoto.poster {
+  overflow: hidden;
+  height: 210px;
+}
+.catalogPhoto.poster:after {
+  display: none;
+}
+.catalogPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.catalogPhoto:hover img {
+  transform: scale(1.04);
+}
+.catalogPhoto figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, #00101deb);
+  padding: 35px 18px 12px;
+  color: white;
+  font-size: 13px;
+}
+.catalogPhoto figcaption a:not(.button) {
+  color: white;
+  text-decoration: underline;
+}

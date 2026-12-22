@@ -1,0 +1,389 @@
+.dash .vista {
+  border-radius: 32px;
+  box-shadow: 0 16px 32px -16px #003a586b;
+}
+.panorama {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  animation: revealScene 0.65s ease both;
+  pointer-events: none;
+}
+.panorama .sky {
+  z-index: 0;
+}
+.dash .vistaContent {
+  min-height: clamp(340px, 30vw, 410px);
+}
+.dash .vistaContent h1 {
+  font-size: clamp(55px, 6.8vw, 98px);
+  letter-spacing: -0.063em;
+}
+.dash .vistaContent small {
+  background: #08344975;
+  border: 1px solid #c7fff933;
+  padding: 7px 14px;
+  border-radius: 22px;
+  backdrop-filter: blur(8px);
+}
+.dash .vistaContent .button {
+  background: #ffae71;
+  box-shadow: 0 6px 22px #ee875139;
+}
+.scenes {
+  position: absolute;
+  right: 20px;
+  top: 18px;
+  display: flex;
+  gap: 3px;
+  z-index: 3;
+  background: #0527398f;
+  border: 1px solid #ffffff38;
+  padding: 4px;
+  border-radius: 30px;
+  backdrop-filter: blur(12px);
+}
+.scenes button {
+  background: transparent;
+  color: white;
+  padding: 10px;
+  transition: background 0.2s;
+}
+.scenes button:hover {
+  background: #ffffff30;
+}
+.scenes button[aria-pressed="true"] {
+  background: #ffe2bc;
+  color: #08334a;
+}
+.jet {
+  offset-distance: 66%;
+  animation: flyRoute 13s -8.6s linear infinite;
+  filter: drop-shadow(0 4px 4px #002a484d);
+}
+.flightPath {
+  animation: drawRoute 8s linear infinite;
+}
+.sail {
+  animation: sailing 17s ease-in-out infinite alternate;
+}
+.bob {
+  transform-origin: 855px 318px;
+  animation: bobbing 3s ease-in-out infinite alternate;
+}
+.glint {
+  animation: shimmerLight 2.4s ease-in-out alternate infinite;
+}
+.aurora {
+  animation: northern 9s ease-in-out alternate infinite;
+}
+.palms {
+  transform: translateX(var(--tilt, 0px));
+  transition: transform 0.6s ease-out;
+}
+.flightDeck {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+  gap: 18px;
+  margin: 24px 0 15px;
+}
+.flightDeck .quick,
+.dash .flightDeck .pulse {
+  margin: 0;
+  border-radius: 22px;
+  box-shadow: 0 7px 18px -14px #00334d38;
+}
+.dash .flightDeck .pulse {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  padding: 20px 24px;
+  background:
+    radial-gradient(circle at 100% 0%, #207f84, transparent 66%), #083d50;
+  color: white;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+.dash .flightDeck .pulse span {
+  grid-row: 2;
+  grid-column: 1/-1;
+  color: #d0e8e9;
+  font-size: 14px;
+}
+.dash .flightDeck .pulse b {
+  font-size: 21px;
+  color: white;
+  letter-spacing: -0.04em;
+}
+.dash .flightDeck .pulse svg {
+  color: #88f7d8;
+}
+.dash .flightDeck .pulse svg:first-child {
+  animation: sweep 7s linear infinite;
+}
+.dash .flightDeck .pulse:after {
+  content: "";
+  position: absolute;
+  right: -50px;
+  top: -90px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px solid #c9fffb24;
+  box-shadow:
+    0 0 0 26px #a4fffa0d,
+    0 0 0 52px #d2ffff0a;
+  animation: radiate 4s ease-in-out alternate infinite;
+}
+.dash .quick label:first-child {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+}
+.dash .quick input:not([type="checkbox"]) {
+  border-radius: 15px;
+  font-size: 14px;
+  padding: 14px;
+}
+.dash .quick:focus-within {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px #21b1a11a;
+}
+.dash .quick small {
+  font-size: 12px;
+  opacity: 0.76;
+  margin-top: 6px;
+}
+.dash .dock a svg,
+.dash .quick label svg {
+  color: var(--teal);
+}
+.dash .dock a:hover svg,
+.dash .tools a:hover svg:first-child,
+.dash .glass:hover svg {
+  animation: hop 0.5s ease;
+}
+.dash .tools a {
+  position: relative;
+  overflow: hidden;
+}
+.dash .tools a:after {
+  content: "";
+  position: absolute;
+  width: 34%;
+  height: 200%;
+  top: -50%;
+  left: -55%;
+  background: linear-gradient(90deg, transparent, #a0dbd838, transparent);
+  transform: skewX(-23deg);
+  pointer-events: none;
+}
+.dash .tools a:hover:after {
+  animation: gleam 0.75s ease;
+}
+.dash .tools a svg:last-child,
+.dash .button svg {
+  transition: transform 0.25s;
+}
+.dash .tools a:hover svg:last-child,
+.dash .button:hover svg {
+  transform: translate(3px, -3px);
+}
+@keyframes sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes gleam {
+  to {
+    left: 150%;
+  }
+}
+@keyframes hop {
+  35% {
+    transform: translateY(-5px) rotate(-9deg);
+  }
+  70% {
+    transform: translateY(1px) rotate(5deg);
+  }
+}
+@keyframes radiate {
+  to {
+    transform: scale(1.24);
+    opacity: 0.5;
+  }
+}
+@keyframes flyRoute {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  12%,
+  87% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes drawRoute {
+  to {
+    stroke-dashoffset: -130;
+  }
+}
+@keyframes shimmerLight {
+  0% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0.96;
+  }
+}
+@keyframes sailing {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(105px);
+  }
+}
+@keyframes bobbing {
+  from {
+    transform: rotate(-3deg) translateY(-2px);
+  }
+  to {
+    transform: rotate(4deg) translateY(3px);
+  }
+}
+@keyframes revealScene {
+  from {
+    opacity: 0.28;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes northern {
+  from {
+    transform: translateY(-35px);
+    opacity: 0.42;
+  }
+  to {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+@media (max-width: 1000px) {
+  .flightDeck {
+    grid-template-columns: 1fr;
+  }
+  .dash .flightDeck .pulse {
+    display: flex;
+    align-items: center;
+  }
+  .dash .flightDeck .pulse span {
+    flex: 1;
+  }
+  .dash .vistaContent h1 {
+    font-size: 60px;
+  }
+}
+@media (max-width: 740px) {
+  .dash .vistaContent {
+    padding: 186px 21px 64px;
+    background: linear-gradient(
+      0deg,
+      #042639 19%,
+      #042639db 37%,
+      transparent 74%
+    );
+  }
+  .dash .vistaContent h1 {
+    font-size: clamp(39px, 10.8vw, 56px);
+  }
+  .dash .vistaContent small {
+    font-size: 10px;
+  }
+  .scenes {
+    top: 10px;
+    right: 10px;
+  }
+  .scenes button {
+    padding: 9px;
+  }
+  .dash .panorama .sky {
+    height: 75%;
+    width: 200%;
+    left: -87%;
+  }
+  .dash .flightDeck .pulse {
+    padding: 17px;
+  }
+  .dash .slide {
+    right: 20px;
+    bottom: 11px;
+  }
+  .dash .vistaContent .row > * {
+    padding: 11px;
+  }
+  .dash .quick .row button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.dash.motionOff *,
+.dash.motionOff *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+.dash.motionOff .panorama {
+  animation: none;
+}
+.dash.motionOff .palms {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dash *,
+  .dash *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.voicePlan {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.quick .voicePlan small {
+  flex: 1;
+  min-width: 155px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.quick .voicePlan button {
+  font-size: 13px;
+  padding: 9px 14px;
+  background: var(--bg);
+  color: var(--teal);
+  border: 1px solid var(--edge);
+}
+.quick .voicePlan button[aria-pressed="true"] {
+  background: #913e28;
+  color: white;
+  animation: voiceRing 1.4s ease-out infinite;
+}
+@keyframes voiceRing {
+  from {
+    box-shadow: 0 0 0 0 #ff9d6866;
+  }
+  to {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
